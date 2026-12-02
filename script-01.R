@@ -35,6 +35,12 @@ indivdf$oa <- if_else(indivdf$oa == "no", FALSE, TRUE)
 indivdf <- select(indivdf, -c(colony_worker_number, colony_brood_number, color))
 indivdf <- indivdf[-1,]
 
+### Turn grams to milligrams
+indivdf <- indivdf |>
+  rename(weight_mg = weight_grams) |>
+  mutate(weight_mg = weight_mg * 1000)
+  
+
 ## Data wrangling for behaviordf -------------------------
 ### Making the dfs clearly usable -------------------------
 ### Remove NA-NA dish lifted points (not getting used), and escape
@@ -124,25 +130,25 @@ oa_colors <- c('lightblue', 'tomato')
 
 ## Individual morphology -------------------------
 ### Thorax Length to Weight
-plot(indivdf$thorax_length_mm ~ indivdf$weight_grams
+plot(indivdf$thorax_length_mm ~ indivdf$weight_mg
   , main = "Weight vs Thorax length"
-  , xlab = "Indidvidual weight (g)"
+  , xlab = "Indidvidual weight (mg)"
   , ylab = "Thorax length (mm)"
   , pch = 19
 )
 
 ### Head width to Weight
-plot(indivdf$head_width_mm ~ indivdf$weight_grams
+plot(indivdf$head_width_mm ~ indivdf$weight_mg
   , main = "Weight vs Head width"
-  , xlab = "Indidvidual weight (g)"
+  , xlab = "Indidvidual weight (mg)"
   , ylab = "Head width (mm)"
   , pch = 19
 )
 
 ### Femur length to Weight
-plot(indivdf$femur_length_mm ~ indivdf$weight_grams
+plot(indivdf$femur_length_mm ~ indivdf$weight_mg
      , main = "Weight vs Femur length"
-     , xlab = "Indidvidual weight (g)"
+     , xlab = "Indidvidual weight (mg)"
      , ylab = "Femur length (mm)"
      , pch = 19
 )
@@ -248,9 +254,6 @@ abline(a = 1)
 # Stat analysis -------------------------
 ####
 
-
-
-wilcox.test(pair())
 
 
 
