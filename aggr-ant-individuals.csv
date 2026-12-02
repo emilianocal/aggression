@@ -42,7 +42,7 @@ contest_id,contest_runner,ant_color_code,weight_grams,colony_id,colony_worker_nu
 250909_C,ECA,blue,0.00039,240921MLC,20,29,no,no,.577,0.782,0.464,TS,,Measured thorax and metafemur
 250910_A,ECA,blue,0.00034,240915MLB,21,47,no,no,.621,0.857,0.466,TS,,Measured
 250910_A,ECA,pink,0.00038,240831MLB,18,40,no,no,.595,NA,0.438,TS,,"Measured metafemur, thorax severely damaged"
-250910_B,ECA,blue,0.00036,240921MLA,56,73,no,no,.615,NA,,,,NA
+250910_B,ECA,blue,0.00036,240921MLA,56,73,no,no,.615,0.878,0.48,TS,,Measured thorax and femur
 250910_B,ECA,pink,0.00036,250831MLB,18,40,no,no,.608,0.818,0.462,TS,,Measured thorax and metafemur
 250911_A,ECA,green,0.00037,240915MLB,21,47,no,no,.579,NA,,,,NA
 250911_A,ECA,pink,0.00038,240807PRA,10,27,no,no,.569,0.785,0.428,TS,,Measured thorax and femur
@@ -76,15 +76,15 @@ contest_id,contest_runner,ant_color_code,weight_grams,colony_id,colony_worker_nu
 260107_E,ECA,green,0.00036,240921MLD,13,26,no,no,.591,NA,0.446,TS,,solvent (TS: Measured femur; throax slightly damaged)
 260108_A,ECA,pink,0.00049,240915MLB,30,34,no,no,.858,NA,,,,NA
 260108_A,ECA,blue,0.00023,250831MLA,33,53,no,no,.593,NA,,,,solvent
-260108_B,ECA,pink,0.00027,CHM2,73,78,no,no,.549,NA,,,,solvent
+260108_B,ECA,pink,0.00027,250920CHB,73,78,no,no,.549,NA,,,,solvent
 260108_B,ECA,blue,0.00037,250831MLA,32,53,no,no,.616,0.923,0.505,TS,,NA (TS: Measured thorax and femur)
-260108_C,ECA,pink,0.00026,CHM2,72,78,no,no,.564,NA,,,,solvent
+260108_C,ECA,pink,0.00026,250920CHB,72,78,no,no,.564,NA,,,,solvent
 260108_C,ECA,yellow,0.00041,240915MLA,12,7,no,no,.642,0.887,0.548,TS,,Measured thorax and femur
-260108_D,ECA,pink,0.00026,CHM2,71,78,no,no,.511,NA,,,,solvent
+260108_D,ECA,pink,0.00026,250920CHB,71,78,no,no,.511,NA,,,,solvent
 260108_D,ECA,green,0.00043,240921MLD,12,26,no,no,.560,0.869,0.457,TS,,Measured thorax and femur
-260109_A,ECA,pink,0.00036,CHM2,70,78,no,no,0.552,NA,,,,NA
+260109_A,ECA,pink,0.00036,250920CHB,70,78,no,no,0.552,NA,,,,NA
 260109_A,ECA,orange,0.00054,240915MLC,10,5,no,no,.666,NA,0.562,TS,,solvent (TS: Measured femur only: no image of thorax; severely damaged)
-260109_B,ECA,pink,0.00037,CHM2,69,78,no,no,.594,NA,,,,NA
+260109_B,ECA,pink,0.00037,250920CHB,69,78,no,no,.594,NA,,,,NA
 260109_B,ECA,yellow,0.00028,240831MLB,18,10,no,no,.579,0.782,0.444,TS,,solvent (TS: Measured thorax and femur)
 260609_A,DR,blue,0.00058,260307JMI,,,no,no,,,,,,
 260609_A,DR,white,0.00028,260216MWB,,,no,no,0.550,0.774,0.437,TS,,Measured all
@@ -95,7 +95,7 @@ contest_id,contest_runner,ant_color_code,weight_grams,colony_id,colony_worker_nu
 260611_A,DR,yellow,NA,260216MWA,,,yes,no,,,,,,
 260611_A,DR,white,NA,260216MWB,,,yes,no,,,,,,
 260611_B,DR,yellow,0.00017,260216MWA,,,no,no,0.511,0.711,0.402,TS,,Measured all
-260611_B,DR,blue,0.00038,260831MLA,,,no,no,,,,,,
+260611_B,DR,blue,0.00038,250831MLA,,,no,no,,,,,,
 260611_C,DR,white,0.00021,260216MWB,,,no,no,,,,,,
 260611_C,DR,pink,0.00041,250919CHK,,,no,no,0.645,0.816,0.500,TS,,Measured all
 260612_A,DR,blue,NA,250831MLA,,,no,no,,,,,,
@@ -110,12 +110,12 @@ contest_id,contest_runner,ant_color_code,weight_grams,colony_id,colony_worker_nu
 260617_A,DR,yellow,0.00034,260216MWA,,,,no,,,,,,
 260617_B,DR,yellow,0.00027,260302JMA,,,,no,,,,,,
 260617_B,DR,white,0.00038,260307JME,,,,no,0.587,0.790,.485,TS,,Measured all
-260617_C,DR,pink,0.00023,2509CHG,,,,no,0.536,0.768,NA,TS,,"Measured head and thorax, metafemurs missing (no image)"
+260617_C,DR,pink,0.00023,250920CHG,,,,no,0.536,0.768,NA,TS,,"Measured head and thorax, metafemurs missing (no image)"
 260617_C,DR,white,0.00022,260216MWB,,,,no,,,,,,
 260618_A,DR,blue,0.00012,260221JMA,,,,no,,,,,,
-260618_A,DR,pink,0.00021,260919CHL,,,,no,0.566,0.819,0.416,TS,,Measured all
+260618_A,DR,pink,0.00021,250919CHL,,,,no,0.566,0.819,0.416,TS,,Measured all
 260618_B,DR,blue,0.00020,260307JME,,,,no,,,,,,
-260618_B,DR,pink,0.00021,260307JMA,,,,no,,,,,,
+260618_B,DR,pink,0.00021,260307JMA,,,,no,0.602,0.762,0.467,TS,,Measured all
 260622_A,DR,white,0.00030,260307JMF,,,,no,,,,,,
 260622_A,DR,pink,0.00043,250920CHE,,,,no,0.600,0.730,0.477,TS,,Measured all
 260622_B,DR,white,0.00028,260307JMF,,,,no,,,,,,
@@ -202,13 +202,13 @@ contest_id,contest_runner,ant_color_code,weight_grams,colony_id,colony_worker_nu
 260730_A,DR,white,0.00035,260221JMA,,,,yes,,,,,,
 260730_B,DR,pink,0.00034,250920CHG,,,,yes,,,,,,
 260730_B,DR,white,0.00029,250920CHA,,,,no,,,,,,
-260803_A,DR,pink,0.00026,250919CHL,,,,yes,,,,,,
+260803_A,DR,pink,0.00026,250919CHL,,,,yes,0.553,0.766,0.439,TS,,Measured all; head tilted measurement might be off
 260803_A,DR,yellow,0.00043,260302JMC,,,,no,0.590,0.760,0.478,TS,,Measured all
 260803_B,DR,pink,0.00011,250919CHL,,,,no,,,,,,
 260803_B,DR,yellow,0.00017,260302JMB,,,,yes,0.550,0.737,0.442,TS,,Measured all
 260805_A,DR,pink,0.00027,250919CHL,,,,yes,,,,,,
 260805_A,DR,white,0.00025,250920CHA,,,,no,,,,,,
-260805_B,DR,pink,0.00028,250919CHL,,,,no,,,,,,
+260805_B,DR,pink,0.00028,250919CHL,,,,no,0.664,0.865,0.502,TS,,Measured all
 260805_B,DR,white,0.00032,250920CHE,,,,yes,0.596,0.757,0.462,TS,,Measured all
 260805_C,DR,pink,0.00011,250919CHL,,,,yes,,,,,,
 260805_C,DR,white,0.00027,260626MLD,,,,no,,,,,,

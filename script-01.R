@@ -190,7 +190,7 @@ boxplot(duration ~ oa * behavior
         , col = oa_colors
 )
 
-legend("topright"
+legend("topleft"
       , legend = c("Control", "OA")
       , fill =  oa_colors
       )
@@ -225,8 +225,8 @@ contactdf <- filter(contactdf, behavior != "carry_opponent")
 boxplot(duration ~ oa * behavior
         , data = mergedf
         , range = 0
-        , at = positions
-        , xaxt = "n" # hides the default x axis labels
+#        , at = positions
+#        , xaxt = "n" # hides the default x axis labels
         , main = "Time spent exhibiting different behaviors"
         , xlab = "Behaviors"
         , las = 2
@@ -248,6 +248,9 @@ abline(a = 1)
 # Stat analysis -------------------------
 ####
 
+
+
+wilcox.test(pair())
 
 
 
