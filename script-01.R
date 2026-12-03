@@ -98,8 +98,27 @@ behaviordf <- behaviordf |>
 behaviordf <- filter(behaviordf, colony_id != "both")
 behaviordf <- filter(behaviordf, focal_individual != "both")
 
-### Log-ify
-# behaviordf$logduration <- log1p(behaviordf$duration)
+### Morphology transformations -------------------------
+morphdf <- indivdf |>
+  select(contest_id, ant_color_code
+         , weight_mg, head_width_mm
+         , thorax_length_mm, femur_length_mm)
+
+morphdf <- morphdf |>
+pivot_longer(
+  cols = !c(contest_id, ant_color_code, weight_mg)
+  , names_to = "body_part"
+  , values_to = "length"
+  , values_drop_na = TRUE
+)
+
+morphdf <- morphdf |>
+  filter(!is.na(length)) |>
+  filter(!is.na(weight_mg))
+
+morphdf$body_part <- as.factor(morphdf$body_part)
+
+
 
 ## Summary table for figures -------------------------
 ### merge the tables
@@ -129,30 +148,62 @@ oa_colors <- c('lightblue', 'tomato')
 # BLANK
 
 ## Individual morphology -------------------------
-### Thorax Length to Weight
-plot(indivdf$thorax_length_mm ~ indivdf$weight_mg
-  , main = "Weight vs Thorax length"
-  , xlab = "Indidvidual weight (mg)"
-  , ylab = "Thorax length (mm)"
-  , pch = 19
-)
 
-### Head width to Weight
-plot(indivdf$head_width_mm ~ indivdf$weight_mg
-  , main = "Weight vs Head width"
-  , xlab = "Indidvidual weight (mg)"
-  , ylab = "Head width (mm)"
-  , pch = 19
-)
+### Plots
 
-### Femur length to Weight
-plot(indivdf$femur_length_mm ~ indivdf$weight_mg
-     , main = "Weight vs Femur length"
-     , xlab = "Indidvidual weight (mg)"
-     , ylab = "Femur length (mm)"
+sc_colors <- c("green", "lightblue4", "red")
+## Green = femur, blue = head, red = thorax
+
+plot(morphdf$length ~ morphdf$weight_mg
+     , col = adjustcolor(sc_colors[morphdf$body_part], alpha.f = 0.3)
+     , xlab = "Weight (mg)"
+     , ylab = "Length of body part (mm)"
+     , main = "Allometric scaling of" ~ italic("Temnothorax rugatulus")
+     , cex.main = 1.5
      , pch = 19
 )
 
+femur_weight <- lm(length ~ weight_mg
+                    , data = morphdf
+                    , subset = (body_part == "femur_length_mm"))
+abline(femur_weight, col = "green4")
+summary(femur_weight)
+# p-value = 4.98e-10
+# r^2 = 0.3
+# intercept = 0.39687
+# slope = 0.22790
+
+head_weight <- lm(length ~ weight_mg
+                    , data = morphdf
+                    , subset = (body_part == "head_width_mm"))
+abline(head_weight, col = "blue4")
+# p-value = 7.746e-13
+# r^2 = 0.3135
+# intercept = 0.512
+# slope = 0.25047
+
+
+thorax_weight <- lm(length ~ weight_mg
+                    , data = morphdf
+                    , subset = (body_part == "thorax_length_mm"))
+abline(thorax_weight, col = "red4")
+# p-value = 1.549e-06
+# r^2 = 0.2052
+# intercept = 0.70859
+# slope = 0.30571
+
+morphdf$body_part <- fct_recode(morphdf$body_part
+         , "Femur length" = "femur_length_mm"
+         , "Head width" = "head_width_mm"
+         , "Thorax length" = "thorax_length_mm"
+         )
+
+legend("topleft"
+       , legend = levels(morphdf$body_part)
+       , col = sc_colors
+       , cex = 0.75
+       , pch = 19
+)
 
 
 ## Behavior figures -------------------------

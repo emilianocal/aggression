@@ -4,7 +4,7 @@ contest_id,contest_runner,ant_color_code,weight_grams,colony_id,colony_worker_nu
 250611_A,ECA,pink,NA,240921MLB,59,47,no,no,.556,0.755,0.465,TS,,Measured thorax and femur
 250616_A,ECA,green,0.00025,240921MLD,10,47,yes,no,0.588,NA,,,,NA
 250616_A,ECA,blue,0.00027,240921MLA,56,73,yes,no,0.608,0.868,0.490,TS,,Measured thorax and femur
-250616_B,ECA,blue,0.00048,240921MLA,56,73,yes,no,0.6422,1.164,0.498,TS,,Measured femur only
+250616_B,ECA,blue,0.00048,240921MLA,56,73,yes,no,0.6422,.929,0.498,TS,,Measured femur only
 250616_B,ECA,pink,0.00050,240921MLB,59,47,yes,no,.601,0.789,0.432,TS,,Measured thorax & femur
 250617_A,ECA,orange,0.00028,240915MLA,19,51,no,no,.572,0.792,0.443,TS,,Measured femur and thorax
 250617_A,ECA,blue,0.00029,240921MLA,56,73,no,no,.615,0.883,0.483,TS,,Measured femur and thorax
