@@ -187,7 +187,7 @@ contest_id,contest_runner,ant_color_code,weight_grams,colony_id,colony_worker_nu
 260723_C,DR,white,0.00040,250920CHA,,,,no,,,,,,
 260723_C,DR,blue,0.00030,260302JMD,,,,yes,,,,,,
 260728_A,DR,white,0.00042,260626MLD,,,,no,,,,,,
-260728_A,DR,blue,0.00010,250831MLA,,,,yes,0.559,0.815,0.446,TS,,Measured all
+260728_A,DR,blue,0.00015,250831MLA,,,,yes,0.559,0.815,0.446,TS,,Measured all
 260728_B,DR,yellow,0.00034,240915MLB,,,,yes,,,,,,
 260728_B,DR,blue,0.00030,260302JMD,,,,no,,,,,,
 260728_C,DR,yellow,0.00022,260302JMB,,,,no,0.607,0.885,0.508,TS,,Measured all

@@ -149,11 +149,64 @@ oa_colors <- c('lightblue', 'tomato')
 
 ## Individual morphology -------------------------
 
+morphdf$loglength <- log(morphdf$length)
+morphdf$logweight_mg <- log(morphdf$weight_mg)
+
 ### Plots
 
 sc_colors <- c("green", "lightblue4", "red")
 ## Green = femur, blue = head, red = thorax
 
+### Logged ---------------------------
+plot(morphdf$loglength ~ morphdf$logweight_mg
+     , col = adjustcolor(sc_colors[morphdf$body_part], alpha.f = 0.3)
+     , xlab = "Log weight (mg)"
+     , ylab = "Log length of body part (mm)"
+     , main = "Allometric scaling of" ~ italic("Temnothorax rugatulus")
+     , cex.main = 1.5
+     , pch = 19
+)
+
+femur_weight <- lm(loglength ~ logweight_mg
+                   , data = morphdf
+                   , subset = (body_part == "femur_length_mm"))
+abline(femur_weight, col = "green4")
+summary(femur_weight)
+
+head_weight <- lm(loglength ~ logweight_mg
+                  , data = morphdf
+                  , subset = (body_part == "head_width_mm"))
+abline(head_weight, col = "blue4")
+
+
+
+thorax_weight <- lm(loglength ~ logweight_mg
+                    , data = morphdf
+                    , subset = (body_part == "thorax_length_mm"))
+abline(thorax_weight, col = "red4")
+
+
+morphdf$body_part <- fct_recode(morphdf$body_part
+                                , "Femur length" = "femur_length_mm"
+                                , "Head width" = "head_width_mm"
+                                , "Thorax length" = "thorax_length_mm"
+)
+
+legend("topleft"
+       , legend = levels(morphdf$body_part)
+       , col = sc_colors
+       , cex = 0.7
+       , pch = 19
+)
+
+
+
+
+
+
+
+
+### Regular no log ---------------------------
 plot(morphdf$length ~ morphdf$weight_mg
      , col = adjustcolor(sc_colors[morphdf$body_part], alpha.f = 0.3)
      , xlab = "Weight (mg)"
