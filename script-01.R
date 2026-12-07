@@ -392,6 +392,13 @@ abline(a = 1)
 ### Contact between oa and control groups
 wilcox.test(contactdf$duration ~ contactdf$contactoa)
 
+# Touch brood
+touchdf <- oadf |>
+  filter(behavior == "touch_brood") |>
+  group_by(contest_id) |>
+  wilcox.test(duration ~ oa, paired = TRUE)
+
+wilcox.test(oadf$duration ~ oadf$behavior)
 
 
 
