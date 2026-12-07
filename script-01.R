@@ -177,13 +177,14 @@ head_weight <- lm(loglength ~ logweight_mg
                   , data = morphdf
                   , subset = (body_part == "head_width_mm"))
 abline(head_weight, col = "blue4")
-
+summary(head_weight)
 
 
 thorax_weight <- lm(loglength ~ logweight_mg
                     , data = morphdf
                     , subset = (body_part == "thorax_length_mm"))
 abline(thorax_weight, col = "red4")
+summary(thorax_weight)
 
 
 morphdf$body_part <- fct_recode(morphdf$body_part
@@ -326,26 +327,56 @@ stripchart(duration ~ oa * behavior
 
 ### contact between oa pairs and non-oa pairs
 contactdf <- mergedf
+
+## SELECT OUT THE ONES WHERE BOTH INDIVIDUALS OA == FALSE
+
+
 contactdf <- filter(contactdf, behavior != "hold_brood")
 contactdf <- filter(contactdf, behavior != "touch_brood")
 contactdf <- filter(contactdf, behavior != "carry_opponent")
+contactdf$oa <- as.factor(contactdf$oa)
+  
+contactdf$oa <- fct_recode(contactdf$oa
+                           , "Octopamine" = "TRUE"
+                           , "Control" = "FALSE"
+                           )
+## Make new column where the value is control or oa 
+contactdf <- contactdf |>
+  group_by(contest_id) |>
+  mutate("contactoa" = any(oa == "Octopamine")) |>
+  filter(any(notes_experiment != "solvent")) |>
+  filter(any(notes_experiment != "ethanol")) |>
+  ungroup()
 
 
+### Contact Durations
 
-boxplot(duration ~ oa * behavior
-        , data = mergedf
+boxplot(duration ~ contactoa
+        , data = contactdf
         , range = 0
-#        , at = positions
-#        , xaxt = "n" # hides the default x axis labels
-        , main = "Time spent exhibiting different behaviors"
-        , xlab = "Behaviors"
-        , las = 2
-        , cex.axis = 0.5
-        , ylab = "Duration of behavior (sec)"
+        , main = "Time individuals spent in contact"
+        , xlab = "Treatment Group"
+        , xaxt = "n" # hides the default x axis labels
+#        , cex.axis = 0.5
+        , ylab = "Duration of contact (sec)"
         , col = oa_colors
 )
 
+axis(1
+     , at = c(1, 2)
+     , labels = c("Control", "Octopamine"))
 
+
+stripchart(duration ~ contactoa
+           , data = contactdf
+           , method = "jitter"
+           , jitter = 0.1
+           , pch = 20
+           , cex = 0.4
+           , add = TRUE
+           , vertical = TRUE
+           , col = adjustcolor("gray1", alpha.f = 0.5)
+)
 
 
 
@@ -358,6 +389,8 @@ abline(a = 1)
 # Stat analysis -------------------------
 ####
 
+### Contact between oa and control groups
+wilcox.test(contactdf$duration ~ contactdf$contactoa)
 
 
 
